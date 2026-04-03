@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aev &mdash; The Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --canvas: #FFF5F0;
+      --ink: #2D2D3F;
+      --ember: #FF6F61;
+      --slate: #3D3D55;
+      --stone: #B8B8CC;
+      --white: #fff;
+      --glass: rgba(255, 255, 255, .08);
+      --glass2: rgba(255, 255, 255, .14);
+      --warm: #FFF5F0;
+      --ink2: #3A3A50;
+      --gradient-hero: radial-gradient(ellipse 1200px 700px at 30% 30%, rgba(255, 111, 97, .15) 0%, rgba(255, 179, 193, .12) 25%, rgba(168, 216, 185, .08) 45%, rgba(242, 201, 76, .06) 60%, transparent 80%);
+      --gradient-accent: linear-gradient(135deg, #FF6F61, #FFB3C1, #A8D8B9);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px
+    }
+
+    p,
+    li,
+    td,
+    th,
+    h2,
+    h3,
+    h4 {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+      word-break: keep-all
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ink);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    ::selection {
+      background: var(--ember);
+      color: var(--canvas)
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: #2D2D3F;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background-image: var(--gradient-hero)
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 50px;
+      height: 50px
+    }
+
+    .hero-corner.tl {
+      top: 48px;
+      left: 56px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      border-left: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .hero-corner.br {
+      bottom: 48px;
+      right: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      border-right: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .hero .brand {
+      font-size: clamp(100px, 14vw, 180px);
+      font-weight: 900;
+      color: var(--canvas);
+      letter-spacing: .12em;
+      line-height: 1;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards
+    }
+
+    .hero .tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--stone);
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeUp .8s .5s forwards
+    }
+
+    .hero .liner {
+      max-width: 680px;
+      font-size: clamp(14px, 1.3vw, 17px);
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.7;
+      margin-top: 48px;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp .8s .8s forwards
+    }
+
+    .hero .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--ember);
+      margin: 40px auto 0;
+      opacity: 0;
+      animation: fadeUp .8s .6s forwards
+    }
+
+    .hero .conf {
+      position: absolute;
+      bottom: 48px;
+      left: 56px;
+      font-size: 10px;
+      color: var(--slate);
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    .hero .date {
+      position: absolute;
+      bottom: 48px;
+      right: 56px;
+      font-size: 10px;
+      color: var(--slate);
+      letter-spacing: 1px
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: 100px 0
+    }
+
+    .section {
+      position: relative;
+      z-index: 1
+    }
+
+    .section.dark {
+      background: #2D2D3F;
+      color: var(--canvas)
+    }
+
+    .section.light {
+      background: #FFF5F0;
+      color: var(--ink)
+    }
+
+    .section.warm {
+      background: rgba(242, 201, 76, .75);
+      color: var(--ink)
+    }
+
+    .section.ink2 {
+      background: #3A3A50;
+      color: var(--canvas)
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 32px
+    }
+
+    .container.wide {
+      max-width: 1100px
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 16px
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 32px
+    }
+
+    .sec-title em {
+      font-style: italic;
+      color: var(--ember);
+      font-weight: 400
+    }
+
+    /* ===== PROSE ===== */
+    .prose {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--slate)
+    }
+
+    .dark .prose {
+      color: var(--stone)
+    }
+
+    .prose p {
+      margin-bottom: 24px
+    }
+
+    .prose strong {
+      font-weight: 700
+    }
+
+    .dark .prose strong {
+      color: var(--canvas)
+    }
+
+    .light .prose strong,
+    .warm .prose strong {
+      color: var(--ink)
+    }
+
+    .prose em {
+      font-style: italic
+    }
+
+    .prose .highlight {
+      color: var(--ember);
+      font-weight: 700
+    }
+
+    .prose .callout {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ember);
+      line-height: 1.5;
+      margin: 36px 0;
+      padding-left: 24px;
+      border-left: 3px solid var(--ember)
+    }
+
+    .prose .big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      margin: 40px 0;
+      text-align: center
+    }
+
+    .dark .prose .big-quote {
+      color: var(--canvas)
+    }
+
+    .prose .big-quote strong {
+      color: var(--ember);
+      font-weight: 700;
+      font-style: normal
+    }
+
+    .prose ul,
+    .prose ol {
+      padding-left: 24px;
+      margin-bottom: 24px
+    }
+
+    .prose li {
+      margin-bottom: 12px;
+      line-height: 1.6
+    }
+
+    .prose li strong {
+      color: var(--ink)
+    }
+
+    .dark .prose li strong {
+      color: var(--canvas)
+    }
+
+    /* ===== NUMBERED LIST ===== */
+    .num-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: nl
+    }
+
+    .num-list li {
+      counter-increment: nl;
+      padding-left: 48px;
+      position: relative;
+      margin-bottom: 28px
+    }
+
+    .num-list li::before {
+      content: counter(nl);
+      position: absolute;
+      left: 0;
+      top: -2px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ember);
+      opacity: .3;
+      font-family: 'Playfair Display', serif
+    }
+
+    /* ===== CARDS ===== */
+    .card-grid {
+      display: grid;
+      gap: 20px;
+      margin: 32px 0
+    }
+
+    .card-grid.c2 {
+      grid-template-columns: 1fr 1fr
+    }
+
+    .card-grid.c3 {
+      grid-template-columns: 1fr 1fr 1fr
+    }
+
+    .card-grid.c4 {
+      grid-template-columns: 1fr 1fr 1fr 1fr
+    }
+
+    @media(max-width:768px) {
+
+      .card-grid.c2,
+      .card-grid.c3,
+      .card-grid.c4 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 28px 24px
+    }
+
+    .card-dark {
+      background: var(--glass2);
+      border: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .card-light {
+      background: var(--white);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .04)
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .card-dark h3 {
+      color: var(--canvas)
+    }
+
+    .card-light h3 {
+      color: var(--ink)
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6
+    }
+
+    .card-dark p {
+      color: var(--stone)
+    }
+
+    .card-light p {
+      color: var(--slate)
+    }
+
+    .card .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 10px
+    }
+
+    .card .card-ital {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--stone);
+      margin-top: 12px;
+      line-height: 1.5
+    }
+
+    /* ===== TABLES ===== */
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 28px 0;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .light .tbl-wrap,
+    .warm .tbl-wrap {
+      border: 1px solid #e8e4db
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: .3px;
+      white-space: nowrap
+    }
+
+    .light th,
+    .warm th {
+      background: var(--ink)
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      color: var(--stone)
+    }
+
+    .light td,
+    .warm td {
+      border-bottom: 1px solid #EFECE5;
+      color: var(--slate)
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    td:first-child {
+      font-weight: 600
+    }
+
+    .light td:first-child,
+    .warm td:first-child {
+      color: var(--ink)
+    }
+
+    .dark td:first-child {
+      color: var(--canvas)
+    }
+
+    .check {
+      color: var(--ember);
+      font-weight: 800;
+      font-size: 15px
+    }
+
+    .cross {
+      color: #666
+    }
+
+    .aev-col {
+      color: var(--ember) !important;
+      font-weight: 700 !important
+    }
+
+    .aev-row td {
+      background: var(--warm) !important;
+      color: var(--ink) !important
+    }
+
+    /* ===== CODE / PL CARDS ===== */
+    .pl-card {
+      background: var(--glass2);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin: 28px 0;
+      font-family: 'Inter', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--stone);
+      white-space: pre-wrap
+    }
+
+    .light .pl-card,
+    .warm .pl-card {
+      background: var(--ink);
+      color: var(--stone)
+    }
+
+    .pl-card .em {
+      color: var(--ember);
+      font-weight: 700
+    }
+
+    .pl-card .wh {
+      color: var(--canvas)
+    }
+
+    /* ===== FLOW CARD ===== */
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px;
+      background: var(--glass2);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 12px;
+      margin: 28px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--stone);
+      text-align: center
+    }
+
+    .light .flow,
+    .warm .flow {
+      background: var(--ink);
+      color: var(--stone)
+    }
+
+    .flow .arr {
+      color: var(--ember);
+      font-weight: 800;
+      font-size: 16px
+    }
+
+    /* ===== STAT ROW ===== */
+    .stat-row {
+      display: flex;
+      gap: 20px;
+      margin: 32px 0;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px
+    }
+
+    .dark .stat {
+      background: var(--glass2);
+      border: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .light .stat,
+    .warm .stat {
+      background: var(--white);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .04)
+    }
+
+    .stat .val {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ember)
+    }
+
+    .stat .lbl {
+      font-size: 11px;
+      color: var(--stone);
+      margin-top: 4px;
+      line-height: 1.3
+    }
+
+    /* ===== TEAM ===== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 32px 0
+    }
+
+    @media(max-width:768px) {
+      .team-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .t-card {
+      background: var(--glass2);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center
+    }
+
+    .t-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--canvas)
+    }
+
+    .t-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--canvas);
+      margin-bottom: 2px
+    }
+
+    .t-card .role {
+      font-size: 11px;
+      color: var(--ember);
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: .5px
+    }
+
+    .t-card p {
+      font-size: 12px;
+      color: var(--stone);
+      line-height: 1.5;
+      text-align: left
+    }
+
+    /* ===== VISION STEPS ===== */
+    .v-step {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 36px
+    }
+
+    .v-step::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ember)
+    }
+
+    .v-step::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 24px;
+      width: 2px;
+      height: calc(100% + 12px);
+      background: rgba(255, 255, 255, .08)
+    }
+
+    .v-step:last-child::after {
+      display: none
+    }
+
+    .v-step .time {
+      font-size: 11px;
+      color: var(--ember);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 2px
+    }
+
+    .v-step h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--canvas);
+      margin-bottom: 4px
+    }
+
+    .v-step p {
+      font-size: 14px;
+      color: var(--stone);
+      line-height: 1.5
+    }
+
+    /* ===== ENDGAME ===== */
+    .endgame {
+      text-align: center;
+      padding: 80px 32px;
+      background-image: radial-gradient(ellipse 1100px 600px at 60% 50%, rgba(255, 111, 97, .12) 0%, rgba(255, 179, 193, .08) 30%, rgba(168, 216, 185, .05) 50%, transparent 75%)
+    }
+
+    .endgame .lines {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      color: var(--canvas);
+      line-height: 2;
+      margin-bottom: 48px
+    }
+
+    .endgame .lines strong {
+      color: var(--ember);
+      font-weight: 700
+    }
+
+    .endgame .brand {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--canvas);
+      letter-spacing: .1em
+    }
+
+    .endgame .sub {
+      font-size: 13px;
+      color: var(--stone);
+      letter-spacing: 4px;
+      margin-top: 12px;
+      text-transform: uppercase
+    }
+
+    /* ===== MISC ===== */
+    .mb-0 {
+      margin-bottom: 0
+    }
+
+    .mt-16 {
+      margin-top: 16px
+    }
+
+    .mt-32 {
+      margin-top: 32px
+    }
+
+    .mt-48 {
+      margin-top: 48px
+    }
+
+    .accent {
+      color: var(--ember)
+    }
+
+    .sep {
+      width: 60px;
+      height: 2px;
+      background: var(--ember);
+      margin: 48px 0
+    }
+
+    .dark .sep {
+      opacity: .6
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      margin: 48px 0
+    }
+
+    .light hr,
+    .warm hr {
+      border-top: 1px solid #e8e4db
+    }
+
+    .sub-head {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 16px
+    }
+
+    .dark .sub-head {
+      color: var(--canvas)
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s, transform .6s
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ===== PRODUCT RENDER ===== */
+    .product-render {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 48px 0;
+      flex-wrap: wrap
+    }
+
+    .tin {
+      width: 140px;
+      perspective: 600px
+    }
+
+    .tin-body {
+      background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #2a2a2a 100%);
+      border-radius: 16px;
+      padding: 16px 12px 20px;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08);
+      overflow: hidden
+    }
+
+    .tin-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .15), transparent)
+    }
+
+    .tin-body::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .tin-window {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 10px;
+      height: 120px;
+      margin: 16px 0 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-end;
+      padding: 8px;
+      gap: 3px;
+      justify-content: center
+    }
+
+    .bead {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: .9;
+      box-shadow: inset -1px -1px 2px rgba(0, 0, 0, .3), inset 1px 1px 2px rgba(255, 255, 255, .3)
+    }
+
+    .tin-cr .bead {
+      background: linear-gradient(135deg, #f0f0f0, #d4d4d4)
+    }
+
+    .tin-ba .bead {
+      background: linear-gradient(135deg, #FFD700, #DAA520)
+    }
+
+    .tin-c .bead {
+      background: linear-gradient(135deg, #E8734A, #c45a35)
+    }
+
+    .tin-label {
+      text-align: center
+    }
+
+    .tin-label .sym {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ember);
+      letter-spacing: 1px
+    }
+
+    .tin-label .name {
+      font-size: 9px;
+      color: var(--stone);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px
+    }
+
+    .tin-tag {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--stone);
+      letter-spacing: 1px
+    }
+
+    /* carrying case render */
+    .case-render {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0
+    }
+
+    .carry-case {
+      background: linear-gradient(145deg, #333 0%, #1a1a1a 50%, #2a2a2a 100%);
+      border-radius: 20px;
+      padding: 20px 16px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+      position: relative
+    }
+
+    .carry-case::before {
+      content: 'Aev';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, .08)
+    }
+
+    .carry-case .mini-tin {
+      width: 52px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center
+    }
+
+    .carry-case .mini-window {
+      height: 48px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-end;
+      padding: 4px;
+      gap: 2px;
+      justify-content: center
+    }
+
+    .carry-case .mini-bead {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      opacity: .8
+    }
+
+    .carry-case .mini-label {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1px
+    }
+
+    .carry-case .cr-l {
+      color: #d4d4d4
+    }
+
+    .carry-case .ba-l {
+      color: #DAA520
+    }
+
+    .carry-case .c-l {
+      color: var(--ember)
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- ==================== 1. HERO ==================== -->
+  <section class="hero">
+    <div class="hero-corner tl"></div>
+    <div class="hero-corner br"></div>
+    <div class="brand">Aev</div>
+    <div class="tagline">Premium Wellness</div>
+    <div class="divider"></div>
+    <div class="liner">We make the supplement you actually carry &mdash; nano candies in premium tins, powered by AI,
+      rooted in centuries of Eastern medicine.</div>
+    <div class="conf">Confidential</div>
+    <div class="date">April 2026</div>
+  </section>
+
+
+  <!-- ==================== 2. PROBLEM ==================== -->
+  <section class="section dark">
+    <div class="container reveal">
+      <div class="sec-label">The Problem</div>
+      <div class="sec-title">A $300 billion market<br>with three <em>broken</em> pillars</div>
+      <div class="prose">
+        <div class="card-grid c3">
+          <div class="card card-dark">
+            <h3>The form factor is broken</h3>
+            <p>Powders need shakers. Capsules feel like medicine. Gummies are big, sticky, and come in bulky bottles.
+              Nothing fits in your pocket. Nothing fits your life. The supplement experience is stuck in the past.</p>
+          </div>
+          <div class="card card-dark">
+            <h3>The economics don&rsquo;t scale</h3>
+            <p>DTC brands spend 40-60% of revenue on customer acquisition. The brands that win aren&rsquo;t the ones
+              with the best product &mdash; they&rsquo;re the ones that can outspend on ads. That&rsquo;s an arbitrage
+              machine, not a health company.</p>
+          </div>
+          <div class="card card-dark">
+            <h3>Eastern medicine has no modern brand</h3>
+            <p>K-beauty crossed over into a $12B+ global category. Traditional Asian wellness is next &mdash; centuries
+              of proven formulas, zero brands delivering them in a format Gen Z actually wants. The consumer is ready.
+              The shelf is empty.</p>
+          </div>
+        </div>
+        <p class="big-quote">Three problems. One brand built to solve all of them.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. SOLUTION ==================== -->
+  <section class="section light">
+    <div class="container reveal">
+      <div class="sec-label">The Solution</div>
+      <div class="sec-title">Aev makes the supplement <em>you actually carry</em></div>
+
+      <!-- Gummygate opening -->
+      <div class="prose">
+        <div class="callout">The gummy category has a quality crisis. Independent lab tests found 4 of 6 Amazon
+          bestselling creatine gummies contained little or no active ingredient. The root cause is chemistry: pectin
+          gummies require 180-200&deg;F heating that degrades up to 50% of creatine during manufacturing. Acidic
+          ingredients degrade another 60% over shelf life.</div>
+        <p><strong>Our patented manufacturing process avoids this entirely.</strong> Developed for herbal medicine
+          formulations by our CEO&rsquo;s manufacturing partner, it delivers shelf-stable, heat-resistant supplements in
+          a candy-sized format. While competitors struggle with formulation stability, we solved it at the manufacturing
+          level.</p>
+      </div>
+
+      <!-- Form factor evolution -->
+      <div class="sub-head mt-32">The form factor evolution</div>
+      <div class="flow">
+        <span>Water Jelly (Korea, established)</span><span class="arr">&rarr;</span>
+        <span>Hard Gummies (US, current)</span><span class="arr">&rarr;</span>
+        <span>Tic Tac / Mints (emerging)</span><span class="arr">&rarr;</span>
+        <span style="color:var(--ember);font-weight:800">Nanoactive (next)</span>
+      </div>
+      <div class="tbl-wrap mt-32">
+        <table>
+          <tr>
+            <th>Generation</th>
+            <th>Solved</th>
+            <th>Still Broken</th>
+          </tr>
+          <tr>
+            <td>Powder</td>
+            <td>High dose possible</td>
+            <td>Needs water, shaker, prep time</td>
+          </tr>
+          <tr>
+            <td>Capsule</td>
+            <td>Portable, precise</td>
+            <td>Hard to swallow, feels medical</td>
+          </tr>
+          <tr>
+            <td>Gummy</td>
+            <td>Tastes good, enjoyable</td>
+            <td>Big, bulky, up to 50% creatine degradation</td>
+          </tr>
+          <tr>
+            <td>Water Jelly</td>
+            <td>Easy, pleasant format</td>
+            <td>Messy, not pocket-friendly</td>
+          </tr>
+          <tr style="color:var(--ember);font-weight:700">
+            <td style="color:var(--ember);font-weight:800">Nano Candy (Aev)</td>
+            <td style="color:var(--ember);font-weight:700">All of the above</td>
+            <td style="color:var(--ember)">&mdash;</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="prose mt-32">
+        <p>We&rsquo;re launching in the nano candy / tic-tac format. Our manufacturing partner can also produce gummies
+          and nanoactive formats as the market evolves, but our go-to-market is focused: <strong>a tic-tac-sized
+            supplement in a premium tin case.</strong></p>
+        <p>People don&rsquo;t flex their creatine powder. They will flex their Aev case.</p>
+      </div>
+
+      <div class="tbl-wrap mt-32">
+        <table>
+          <tr>
+            <th></th>
+            <th>Create (Gummy)</th>
+            <th>Neuro (Mint)</th>
+            <th>BodyTech (Beadlet)</th>
+            <th class="aev-col">Aev</th>
+          </tr>
+          <tr>
+            <td>Size</td>
+            <td>Large</td>
+            <td>Small</td>
+            <td>Nano (in capsule)</td>
+            <td class="aev-col">Nano (standalone)</td>
+          </tr>
+          <tr>
+            <td>Packaging</td>
+            <td>Bottle/Pouch</td>
+            <td>Tin can</td>
+            <td>Bottle</td>
+            <td class="aev-col">Tin case</td>
+          </tr>
+          <tr>
+            <td>Dose/piece</td>
+            <td>1.5g</td>
+            <td>40mg caffeine</td>
+            <td>Varies</td>
+            <td class="aev-col">Up to 5g creatine</td>
+          </tr>
+          <tr>
+            <td>Pocketable</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td class="aev-col">Yes</td>
+          </tr>
+          <tr>
+            <td>Supplement-grade</td>
+            <td>Yes</td>
+            <td>No (low dose)</td>
+            <td>Yes</td>
+            <td class="aev-col">Yes</td>
+          </tr>
+          <tr>
+            <td>Stability proven</td>
+            <td>Gummygate risk</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td class="aev-col">Patented process</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card-grid c3 mt-32">
+        <div class="card card-light">
+          <div class="card-label">Candy-Sized</div>
+          <h3>Tic Tac / Lifesaver format</h3>
+          <p>One or two pieces a day. Pop it like candy. No water, no shaker, no ritual. Takes two seconds.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Single-Ingredient</div>
+          <h3>One tin = one ingredient</h3>
+          <p>No blends. No fillers. Transparent dose. Your stack is however many tins you carry.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Tin Case</div>
+          <h3>Pocket-sized</h3>
+          <p>Like the mint tins you already carry. Visible, shareable. Every pull is a brand moment.</p>
+        </div>
+      </div>
+      <div class="card-grid c3 mt-16">
+        <div class="card card-light">
+          <div class="card-label">Stacking</div>
+          <h3>Your protocol</h3>
+          <p>The Lego of supplements. Modular, personal, endlessly configurable.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">30-Day</div>
+          <h3>Standardized supply</h3>
+          <p>Every SKU = 30-day supply. No mismatched refill cycles. Reorder once.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Personal</div>
+          <h3>Custom dosage</h3>
+          <p>&ldquo;3g creatine, 200mg caffeine.&rdquo; We ship your 30-day combo tailored to your protocol.</p>
+        </div>
+      </div>
+
+      <!-- The moat -->
+      <hr>
+      <div class="sub-head mt-32">Why this is hard to replicate</div>
+      <div class="card-grid c3 mt-16">
+        <div class="card card-light" style="border:1px solid #e8e4db">
+          <div class="card-label">Moat 1</div>
+          <h3>Patented Delivery System</h3>
+          <p>Nano-format manufacturing from herbal medicine + CEO&rsquo;s practitioner network. Not replicable by
+            ordering from a CMO. Solves the chemistry that breaks gummies.</p>
+        </div>
+        <div class="card card-light" style="border:1px solid #e8e4db">
+          <div class="card-label">Moat 2</div>
+          <h3>Consumer Experience Platform</h3>
+          <p>Single-ingredient stacking in tin cases, 30-day standardization, personal dosage, carrying case ecosystem.
+            Switching costs that don&rsquo;t exist in the current market.</p>
+        </div>
+        <div class="card card-light" style="border:1px solid #e8e4db">
+          <div class="card-label">Moat 3</div>
+          <h3>AI-Powered Efficiency</h3>
+          <p>In-house AI engine: creative, A/B testing, prospect targeting, campaign optimization. Target: 15-25% of
+            revenue on marketing vs. industry 40-60%.</p>
+        </div>
+      </div>
+
+      <div class="card-grid c2 mt-32">
+        <div class="card card-light" style="border:2px solid #e8e4db">
+          <div class="card-label">Traditional Brand</div>
+          <div class="pl-card" style="background:var(--canvas);color:var(--slate);border:1px solid #e8e4db">Revenue:            $100
+COGS:               -$30  (30%)
+Marketing (ext):    -$45  (45%)
+Operations:         -$15  (15%)
+────────────────────────────
+<span style="font-weight:800;color:var(--ink)">Net margin:          $10  (10%)</span></div>
+        </div>
+        <div class="card card-light" style="border:2px solid var(--ember)">
+          <div class="card-label">Aev (Target)</div>
+          <div class="pl-card" style="background:var(--ink);color:var(--stone)">Revenue:            $100
+COGS:               -$25  (25%)
+Marketing (AI):     -$10  (10%)
+Operations:         -$15  (15%)
+────────────────────────────
+<span style="font-weight:800;color:var(--ember)">Net margin:          $50  (50%)</span></div>
+        </div>
+      </div>
+
+      <p class="big-quote mt-32" style="color:var(--ink)">The difference is <strong>40 points of
+          margin.</strong><br>That&rsquo;s not an optimization. That&rsquo;s a different business model.</p>
+
+      <!-- Aev-specific flywheel -->
+      <div class="sub-head mt-32">The Aev Loop</div>
+      <div class="flow" style="background:var(--ink)">
+        <span>She tries a tin</span><span class="arr">&rarr;</span>
+        <span>She carries it daily</span><span class="arr">&rarr;</span>
+        <span>Someone asks what it is</span><span class="arr">&rarr;</span>
+        <span>Organic content</span><span class="arr">&rarr;</span>
+        <span>AI optimizes the signal</span><span class="arr">&rarr;</span>
+        <span>Lower CAC</span><span class="arr">&rarr;</span>
+        <span style="color:var(--ember)">More tins</span>
+      </div>
+
+      <!-- Eastern medicine as platform -->
+      <hr>
+      <div class="sub-head mt-32">The platform: Eastern medicine meets modern format</div>
+      <div class="prose">
+        <p>K-beauty crossed over into a $12B+ global category by modernizing traditional Asian skincare. <strong>The
+            same opportunity exists in supplements.</strong></p>
+        <p>Our CEO co-founded <strong>Virginia University of Integrative Medicine (VUIM)</strong>, one of the top three
+          TCM schools in the US, with a <strong>nationwide practitioner network.</strong> We start with proven
+          performance ingredients to establish the format. <strong class="accent">The Heritage Line is what makes Aev a
+            platform.</strong></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. INSIGHT ==================== -->
+  <section class="section dark">
+    <div class="container reveal">
+      <div class="sec-label">The Insight</div>
+      <div class="sec-title">We&rsquo;ve seen this <em>movie before</em></div>
+      <div class="prose">
+        <p>Apple cider vinegar was one of the most validated natural health products in the world. People knew it
+          worked. But drinking it was disgusting. Then <strong>Goli</strong> put it in a gummy and built a <strong
+            class="accent">$430M revenue brand</strong> in two years.</p>
+        <p>Our CSO was on the Goli investment team at VMG Partners (which invested $20M). We saw firsthand what
+          happens when you change the form factor of a proven ingredient. <strong>You don&rsquo;t need to prove the
+            science. You just need to make it easy.</strong></p>
+        <div class="callout">The battle has shifted from efficacy to experience. The question isn&rsquo;t &ldquo;does it
+          work?&rdquo; It&rsquo;s &ldquo;how do I want to take it?&rdquo;</div>
+        <p>Gummies were the first answer. But they&rsquo;re already commoditizing &mdash; sticky, bulky, and seven
+          major brands launched creatine gummies in 2025-2026. <strong>The next format is wide open.</strong></p>
+      </div>
+
+      <hr>
+
+      <div class="sec-title mt-32">The pattern is <em>clear</em></div>
+      <div class="card-grid c2">
+        <div class="card card-dark">
+          <div class="card-label">Insight 01</div>
+          <h3>Deconstruct, don&rsquo;t blend</h3>
+          <p>Serious athletes already stack single ingredients. The problem is it&rsquo;s only available in powder tubs.
+            What if stacking was as easy as popping a Tic Tac?</p>
+        </div>
+        <div class="card card-dark">
+          <div class="card-label">Insight 02</div>
+          <h3>The form factor revolution is barely started</h3>
+          <p>Gummies, gum, beadlets, films, tabs &mdash; nobody has combined nano form factor with supplement-grade
+            dosing in a format you enjoy eating. That&rsquo;s the gap.</p>
+        </div>
+        <div class="card card-dark">
+          <div class="card-label">Insight 03</div>
+          <h3>Every format shift creates massive value</h3>
+          <p>Powder to gummy created a $27M-funded category leader. Pill to mint built a $120M brand. The pattern
+            repeats: change the format of a proven ingredient and you unlock a new market.</p>
+        </div>
+        <div class="card card-dark">
+          <div class="card-label">Insight 04</div>
+          <h3>Efficacy follows convenience</h3>
+          <p>Consumers adopt for convenience first &mdash; easy to take, fits in your life. Once they&rsquo;re in, they
+            notice the difference and move toward efficacy. That&rsquo;s when the Eastern medicine formulas become the
+            real differentiator.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 5. PRODUCT ==================== -->
+  <section class="section warm">
+    <div class="container reveal">
+      <div class="sec-label">Product</div>
+      <div class="sec-title">What we <em>make</em></div>
+
+      <div class="prose">
+        <p>Aev makes functional nano beads and candy-sized supplements in pocket-sized tin cases. From micro beads you
+          pour like sprinkles to candy pieces you pop one at a time &mdash; multiple sizes, one philosophy.</p>
+      </div>
+      <div style="text-align:center;margin:40px 0">
+        <img src="product-sample.jpg" alt="Aev nano supplement beads - actual product sample"
+          style="max-width:420px;width:100%;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+        <p style="font-size:11px;color:var(--stone);margin-top:12px;letter-spacing:2px;text-transform:uppercase">Actual
+          product sample &mdash; nano-sized supplement beads</p>
+      </div>
+
+      <div class="sub-head">The specs</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Ingredient</th>
+            <th>Per Piece</th>
+            <th>Daily Dose</th>
+            <th>Why It Works</th>
+            <th>Format</th>
+          </tr>
+          <tr>
+            <td>Creatine</td>
+            <td>1g per piece</td>
+            <td>5 pieces = 5g (clinically effective)</td>
+            <td>700+ peer-reviewed studies. Most validated supplement in existence.</td>
+            <td>Shelf-stable, no melting</td>
+          </tr>
+          <tr>
+            <td>Beta-Alanine</td>
+            <td>800mg per piece</td>
+            <td>4 pieces = 3.2g</td>
+            <td>Proven carnosine buffer. ISSN endorsed.</td>
+            <td>No stickiness, no residue</td>
+          </tr>
+          <tr>
+            <td>Caffeine</td>
+            <td>100mg per piece</td>
+            <td>1-3 pieces</td>
+            <td>Precise dosing replaces the guesswork of coffee.</td>
+            <td>Pocket tin, 30-day supply</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card-grid c2 mt-32">
+        <div class="card card-light">
+          <div class="card-label">Heritage Line</div>
+          <h3>Asian Medicine Formulas</h3>
+          <p>Adaptogenic blends, herbal combos, functional mushrooms &mdash; developed with our CEO&rsquo;s nationwide
+            practitioner network and produced through OCD&rsquo;s patented manufacturing process built for herbal
+            medicine formulations. We launch with proven performance ingredients to establish the format. The Heritage
+            Line is what makes Aev a platform.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Performance Line</div>
+          <h3>Expansion SKUs</h3>
+          <p>L-Theanine, Electrolytes, Glycerol, Collagen &mdash; proven sports/wellness ingredients.</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="sub-head mt-32">Where we are now &mdash; this is real</div>
+      <div class="card-grid c2">
+        <div class="card card-light">
+          <div class="card-label">Product</div>
+          <h3>Samples produced</h3>
+          <p>Working nano bead prototypes through our patented manufacturing partner. 1g creatine per piece, 5 pieces =
+            clinically effective 5g daily dose. Shelf-stable, no melting, no sticky residue. The form factor is real and
+            iterating.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Manufacturing</div>
+          <h3>Production secured</h3>
+          <p>Our CEO co-founded Virginia University of Integrative Medicine (VUIM), one of the top three TCM
+            schools in the US, and has secured patented production facilities capable of nano-format supplements at
+            scale. Proprietary process originally developed for herbal medicine &mdash; not white-label, not replicable
+            by ordering from a CMO.</p>
+        </div>
+      </div>
+
+      <div class="card-grid c2 mt-32">
+        <div class="card card-light">
+          <div class="card-label">Format Advantages</div>
+          <h3>Structural wins over gummies</h3>
+          <p>Won&rsquo;t melt or degrade. No sticky residue &mdash; clean to eat anywhere. Smaller and lighter than any
+            gummy bottle. Tin case doubles as brand/social moment.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">The Consumer Is Already Moving</div>
+          <h3>Market demand signals</h3>
+          <p>Creatine gummy searches up 1,300%. Women&rsquo;s creatine sales surged 320% in Q1 2025. 50%+ of
+            Create&rsquo;s customers are female. 7.9B TikTok #creatine views. The consumer is here. The next format is
+            not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 6. TEAM ==================== -->
+  <section class="section ink2">
+    <div class="container wide reveal">
+      <div class="sec-label">Team</div>
+      <div class="sec-title">Built to <em>execute</em></div>
+      <div class="team-grid">
+        <div class="t-card">
+          <div class="t-avatar">B</div>
+          <h3>CEO</h3>
+          <div class="role">CEO &middot; 40%</div>
+          <p>Co-founder of Virginia University of Integrative Medicine (VUIM), one of the top 3 TCM schools in the
+            US. Deep practitioner network nationwide. Manufacturing secured through patented partners. Samples produced.
+            Bridges traditional Asian medicine with modern product innovation.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-avatar">W</div>
+          <h3>CTO</h3>
+          <div class="role">CTO &middot; 30%</div>
+          <p>14-year technologist and go-to-market executive. Ex-Deloitte, leading end-to-end technology
+            transformations. AI pioneer with 4 years hands-on building across data infrastructure, security, and
+            applied AI. Architects the AI marketing engine. Bridges deep technical execution with strategic
+            partnership development.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-avatar">IP</div>
+          <h3>CSO</h3>
+          <div class="role">CSO &middot; 30%</div>
+          <p>Silicon Valley VC, 10yr LP+GP experience. McKinsey &rarr; KIC &rarr; multiple funds. Founder, Ian &amp;
+            Partners. On Goli investment team at VMG. $20M write-off lesson. 11K+ newsletter. Brand strategy,
+            fundraising.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-avatar">?</div>
+          <h3>CMO</h3>
+          <div class="role">Onboarding</div>
+          <p>Veteran D2C operator with deep AI marketing experience. Initially advisory/fractional, transitioning to
+            full-time. The person who turns the AI engine into revenue.</p>
+        </div>
+      </div>
+      <div class="stat-row mt-32">
+        <div class="stat">
+          <div class="val" style="font-size:18px">Manufacturing</div>
+          <div class="lbl">Secured. Samples produced.</div>
+        </div>
+        <div class="stat">
+          <div class="val" style="font-size:18px">Medicine Network</div>
+          <div class="lbl">VUIM. Top-3 TCM school. Nationwide.</div>
+        </div>
+        <div class="stat">
+          <div class="val" style="font-size:18px">Unit Economics</div>
+          <div class="lbl">We&rsquo;ve seen what breaks. Built to avoid it.</div>
+        </div>
+        <div class="stat">
+          <div class="val" style="font-size:18px">East &times; West</div>
+          <div class="lbl">Team DNA = brand positioning.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 7. MARKET ==================== -->
+  <section class="section dark">
+    <div class="container reveal">
+      <div class="sec-label">Market</div>
+      <div class="sec-title">Riding a <em>$300B+</em> wave</div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="val">$8.7B</div>
+          <div class="lbl">Creatine Market by 2033 (26% CAGR)</div>
+        </div>
+        <div class="stat">
+          <div class="val">1,300%</div>
+          <div class="lbl">Creatine Gummy Search Growth</div>
+        </div>
+        <div class="stat">
+          <div class="val">320%</div>
+          <div class="lbl">Women&rsquo;s Creatine Sales Surge (Q1 2025)</div>
+        </div>
+        <div class="stat">
+          <div class="val">50%</div>
+          <div class="lbl">Gummy Brand Proliferation YoY</div>
+        </div>
+        <div class="stat">
+          <div class="val">7.9B</div>
+          <div class="lbl">TikTok #Creatine Views</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 8. COMPETITIVE LANDSCAPE ==================== -->
+  <section class="section light">
+    <div class="container wide reveal">
+      <div class="sec-label">Competitive Landscape</div>
+      <div class="sec-title">Why we&rsquo;re not competing <em>in gummies</em></div>
+
+      <div class="sub-head">The form factor precedent</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Company</th>
+            <th>Innovation</th>
+            <th>Scale</th>
+            <th>Outcome</th>
+          </tr>
+          <tr>
+            <td>AG1</td>
+            <td>Greens blend &rarr; premium powder</td>
+            <td>$600M+ ARR</td>
+            <td>$6B+ valuation. Category creator.</td>
+          </tr>
+          <tr>
+            <td>Goli</td>
+            <td>ACV liquid &rarr; ACV gummy</td>
+            <td>$430M peak rev</td>
+            <td>Collapsed. Broken unit economics.</td>
+          </tr>
+          <tr>
+            <td>Gr&uuml;ns</td>
+            <td>Greens powder &rarr; All-in-one gummy</td>
+            <td>9-figure ARR</td>
+            <td>$500M valuation. 4M gummies/day.</td>
+          </tr>
+          <tr>
+            <td>OLLY</td>
+            <td>Vitamins &rarr; Gummy vitamins</td>
+            <td>~$500M+ exit</td>
+            <td>Acquired by Unilever.</td>
+          </tr>
+          <tr>
+            <td>Create</td>
+            <td>Creatine powder &rarr; Creatine gummy</td>
+            <td>$4.5M yr 1, 5x growth</td>
+            <td>$27M raised. Target, GNC, TVS, Sprouts.</td>
+          </tr>
+          <tr>
+            <td>Neuro</td>
+            <td>Caffeine pill &rarr; Mint/gum in tin</td>
+            <td>$120M projected</td>
+            <td>$100-120M valuation. Tin format proof.</td>
+          </tr>
+          <tr>
+            <td>Tabs</td>
+            <td>Supplements &rarr; Functional chocolate</td>
+            <td>$11M rev</td>
+            <td>$0 funding. 100% organic growth.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="prose">
+        <p class="callout">Change the form factor of a proven ingredient, and you unlock a massive market. But without
+          the right unit economics, even $430M in revenue can collapse.</p>
+      </div>
+
+      <div class="sub-head">Direct competitors</div>
+      <div class="card-grid c4">
+        <div class="card card-light">
+          <div class="card-label">Create Wellness</div>
+          <h3>Category leader &mdash; $27M raised</h3>
+          <p>$20M Series B (Mar 2026) led by Alliance Consumer Growth + Mike Repole (Vitaminwater, BodyArmor). 250M+
+            gummies. #1 at Target, TVS, Sprouts. NSF Certified, Creapure. 50%+ female. $4.5M yr 1, 5x annual.</p>
+          <p class="card-ital">Aev&rsquo;s take: Proved the market. Gummy in a bottle &mdash; big, sticky, no stacking.
+            We&rsquo;re the next format.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Lemme (Kardashian)</div>
+          <h3>Celebrity-driven, women-first</h3>
+          <p>Jan 2026 launch. 5g NSF Certified for Sport. $1.60/serving. Ulta, Amazon, Target. Kourtney Kardashian +
+            Kris Jenner. Massive awareness, no creatine-specific credibility.</p>
+          <p class="card-ital">Aev&rsquo;s take: Celebrity distribution, not product innovation. Same gummy, same
+            bottle. We differentiate on delivery + heritage.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Noon World</div>
+          <h3>Asian wellness meets retail</h3>
+          <p>Mushroom gummies with dual-layer patent tech. Walmart 104 stores. &ldquo;Lab meets lifestyle.&rdquo;
+            Neuroscience PhD co-founder. Positioned at the intersection of Eastern ingredients and modern format.</p>
+          <p class="card-ital">Aev&rsquo;s take: Opened the door for Eastern ingredients in mainstream retail. We share
+            the heritage angle &mdash; ours goes deeper with VUIM and a patented manufacturing process.</p>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Neuro Gum</div>
+          <h3>Tin can form factor proof</h3>
+          <p>$120M projected 2026. $100-120M valuation. Caffeine 40mg gum/mints in tin cans. Amazon $2.2M+/mo. Proved
+            the tin format scales to $100M+.</p>
+          <p class="card-ital">Aev&rsquo;s take: Proved tins scale. But low dosing, caffeine only. We deliver
+            supplement-grade creatine in a similar format.</p>
+        </div>
+      </div>
+
+      <div class="sub-head mt-48">The gummy market is already crowded</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Brand</th>
+            <th>Dose</th>
+            <th>Price/Serving</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>Create Wellness</td>
+            <td>4.5g Creapure</td>
+            <td>$2.00</td>
+            <td>$27M raised. #1 at Target, TVS, Sprouts. NSF.</td>
+          </tr>
+          <tr>
+            <td>Lemme (Kardashian)</td>
+            <td>5g micronized</td>
+            <td>$1.60</td>
+            <td>Jan 2026 launch. Ulta, Target, Amazon. NSF.</td>
+          </tr>
+          <tr>
+            <td>Optimum Nutrition</td>
+            <td>5g</td>
+            <td>TBD</td>
+            <td>800-lb gorilla entering. #1 US creatine brand.</td>
+          </tr>
+          <tr>
+            <td>Legion</td>
+            <td>5g</td>
+            <td>$1.33</td>
+            <td>Informed Sport. Science-forward. 7 flavors.</td>
+          </tr>
+          <tr>
+            <td>Momentous</td>
+            <td>5g Creapure</td>
+            <td>$1.43</td>
+            <td>NSF Certified. Premium quality positioning.</td>
+          </tr>
+          <tr>
+            <td>Bounce Nutrition</td>
+            <td>6g</td>
+            <td>$2.29</td>
+            <td>Highest dose. 7-figure revenue year one.</td>
+          </tr>
+          <tr>
+            <td>Swoly</td>
+            <td>4g</td>
+            <td>$1.27</td>
+            <td>Budget play. Amazon-first.</td>
+          </tr>
+          <tr>
+            <td>Bear Balanced</td>
+            <td>3g + nootropic</td>
+            <td>$1.60</td>
+            <td>Innovation play. Sugar-free.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="prose">
+        <p class="callout">You don&rsquo;t win by being the 8th creatine gummy. You win by being the 1st nano candy.</p>
+      </div>
+
+      <div class="sub-head mt-48">The competitive matrix</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Feature</th>
+            <th>Create</th>
+            <th>Noon</th>
+            <th>Neuro</th>
+            <th>ON</th>
+            <th>Tabs</th>
+            <th style="color:var(--ember)">Aev</th>
+          </tr>
+          <tr>
+            <td>Nano form factor</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td>~</td>
+            <td class="cross">&times;</td>
+            <td>~</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Supplement-grade dose</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Single-ingredient</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Multi-SKU stacking</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Pocketable tin case</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Personal dosage</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>AI-powered low-CAC marketing</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>Asian heritage formulas</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="cross">&times;</td>
+            <td class="check">&check;</td>
+          </tr>
+        </table>
+      </div>
+      <p class="big-quote mt-32" style="color:var(--ink)">No existing brand checks more than 3 boxes.<br><strong>Aev
+          checks all 8.</strong></p>
+
+      <hr>
+
+      <div class="sub-head mt-32">Why the margins are structurally different</div>
+      <div class="prose">
+        <p class="callout">Revenue without margin is a treadmill, not a business. We&rsquo;ve seen what happens when
+          unit economics break &mdash; that lesson is burned into our DNA.</p>
+      </div>
+      <div class="sub-head">Customer Journey</div>
+      <div class="flow" style="background:var(--ink)">
+        <span>Try (1 tin)</span><span class="arr">&rarr;</span>
+        <span>Stack (2-4 tins)</span><span class="arr">&rarr;</span>
+        <span>Combo (30-day)</span><span class="arr">&rarr;</span>
+        <span>Personal Dosage</span><span class="arr">&rarr;</span>
+        <span style="color:var(--ember)">Carrying Case</span>
+      </div>
+      <div class="stat-row mt-32">
+        <div class="stat">
+          <div class="val">70%+</div>
+          <div class="lbl">Gross Margin (Target)</div>
+        </div>
+        <div class="stat">
+          <div class="val">30-40%</div>
+          <div class="lbl">Lower CAC vs Industry</div>
+        </div>
+        <div class="stat">
+          <div class="val">4x+</div>
+          <div class="lbl">LTV/CAC Target</div>
+        </div>
+        <div class="stat">
+          <div class="val">&lt;5%</div>
+          <div class="lbl">Monthly Churn Target</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 9. ROADMAP ==================== -->
+  <section class="section dark">
+    <div class="container reveal">
+      <div class="sec-label">The Roadmap</div>
+      <div class="sec-title">A clear sequence, not five <em>companies at once.</em></div>
+      <div class="prose" style="margin-bottom:36px">
+        <p>Consumers already showed they want better supplement formats. We are building the next evolution beyond
+          powders and gummies. Each step funds the next.</p>
+      </div>
+      <div class="v-step">
+        <div class="time">STEP 1</div>
+        <h4>Prove creatine.</h4>
+        <p>Launch Aev Cr &mdash; a single creatine nano candy in a tin case. Prove the form factor sells. Prove
+          consumers prefer it over gummies. Prove the unit economics work.</p>
+      </div>
+      <div class="v-step">
+        <div class="time">STEP 2</div>
+        <h4>Prove the stack + turn on the engine.</h4>
+        <p>Add caffeine and beta-alanine. Prove consumers build personal stacks. Prove cross-sell works. Introduce
+          30-day combo bundles. In-house AI marketing agency goes live &mdash; the growth engine that makes every dollar
+          of spend smarter.</p>
+      </div>
+      <div class="v-step">
+        <div class="time">STEP 3</div>
+        <h4>Prove the platform.</h4>
+        <p>Expand to adjacent ingredients (electrolytes, L-theanine, collagen). Launch personal dosage customization.
+          Enter retail &mdash; positioned next to mints, not in the supplement aisle. Heritage line (Asian medicine
+          formulas) begins rollout.</p>
+      </div>
+      <div class="v-step">
+        <div class="time">STEP 4</div>
+        <h4>Scale globally.</h4>
+        <p>Full Heritage line. Carrying case ecosystem &mdash; limited edition collabs with fitness influencers,
+          artists, designers. Streetwear drops, community products, premium gifting. K-wellness goes global through
+          strategic distribution partners. Aev becomes the supplement brand for the beauty-wellness consumer &mdash;
+          starting US, scaling Asia and beyond.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== ENDGAME ==================== -->
+  <section class="section dark endgame">
+    <div class="hero-corner tl" style="top:48px;left:56px"></div>
+    <div class="hero-corner br" style="bottom:48px;right:56px"></div>
+    <div class="lines">
+      Start with one tin of creatine.<br>
+      End with a <strong>global wellness platform.</strong><br><br>
+      But it starts with one moment:<br>
+      she pulls it out, someone asks<br>
+      what it is, and she <strong>smiles.</strong>
+    </div>
+    <div class="brand">Aev</div>
+    <div class="sub">Pop one. Feel it.</div>
+  </section>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) } }) }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
